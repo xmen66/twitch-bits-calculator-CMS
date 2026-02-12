@@ -1,0 +1,80 @@
+@import "tailwindcss";
+
+@theme {
+  --color-twitch-bg: var(--color-bg);
+  --color-twitch-card: #18181b; /* Could also be dynamic if needed */
+  --color-twitch-accent: var(--color-primary);
+  --color-twitch-accent-glow: color-mix(in srgb, var(--color-primary), transparent 50%);
+  --color-twitch-text: var(--color-text);
+  --color-twitch-muted: #adadb8;
+}
+
+:root {
+  --font-body: 'Inter, sans-serif';
+  --font-heading: 'Inter, sans-serif';
+  --base-font-size: 16px;
+  --color-primary: #9146ff;
+  --color-bg: #0e0e10;
+  --color-text: #efeff1;
+  --line-height: 1.6;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body);
+  font-size: var(--base-font-size);
+  line-height: var(--line-height);
+  background-color: var(--color-twitch-bg);
+  color: var(--color-twitch-text);
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+}
+
+.glass-card {
+  @apply bg-twitch-card/80 backdrop-blur-md border border-white/5 rounded-xl shadow-lg;
+}
+
+.glow-text {
+  text-shadow: 0 0 10px var(--color-twitch-accent-glow);
+}
+
+.glow-box {
+  box-shadow: 0 0 20px var(--color-twitch-accent-glow);
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-twitch-bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: #333;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #555;
+}
+
+/* TipTap Editor Styles */
+.ProseMirror {
+  outline: none;
+  min-height: 300px;
+}
+
+.ProseMirror p.is-editor-empty:first-child::before {
+  color: #adb5bd;
+  content: attr(data-placeholder);
+  float: left;
+  height: 0;
+  pointer-events: none;
+}
